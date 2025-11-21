@@ -1,3 +1,5 @@
+import { useOrderStore } from "@/store/useOrderStore"
+
 interface FoodItem {
     id: string | number
     name: string
@@ -12,6 +14,9 @@ interface CategoriesProps {
 }
 
 export default ({ title, food }: CategoriesProps) => {
+    const items = useOrderStore((state: any) => state.items)
+    const addItem = useOrderStore((state: any) => state.addItem)
+    const decrease = useOrderStore((state: any) => state.decrease)
 
     return (
         <section className="pt-5">
@@ -30,13 +35,11 @@ export default ({ title, food }: CategoriesProps) => {
                                     ${f.price.toLocaleString("es-AR")}
                                 </td>
                                 <td className="text-right">
-                                    <button onClick={() => {}}>+</button>
-                                    <input 
-                                        className="w-10 text-center" 
-                                        readOnly={true} 
-                                        value={0} 
-                                    />
-                                    <button onClick={() => {}}>-</button>
+                                    <button onClick={() => addItem({ id: f.id, name: f.name, price: f.price })}>+</button>
+
+                                    <input className="w-10 text-center" value={items[f.id]?.quantity || 0} readOnly />
+
+                                    <button onClick={() => decrease(f.id)}>-</button>
                                 </td>
                             </tr>
                         ))

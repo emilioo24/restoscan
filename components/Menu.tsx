@@ -1,6 +1,7 @@
 "use client"
 import Categories from "./Categories"
 import CategoriesHeader from "./CategoriesHeader"
+import Total from "./Total"
 
 interface FoodItem {
     id: string | number
@@ -41,9 +42,7 @@ export default ({ food }: MenuProps) => {
                 />
             ))}
         
-            <div className="flex justify-between mt-10">
-                <h1 className="text-xl">Total</h1>
-            </div>
+            <Total />
         </main>
     )
 }
