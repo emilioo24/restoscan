@@ -1,72 +1,45 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import AdminFormInsert from "@/components/AdminFormInsert"
+import AdminMenuTable from "@/components/AdminMenuTable"
+import { useState, useEffect } from "react"
+
+interface Item {
+    id: number
+    name: string
+    description: string
+    category: string
+    price: number
+}
+
 
 export default () => {
+    const [ data, setData ] = useState<Item[]>([])
+    
+    useEffect(() => {
+        handleRead()
+    }, [])
 
-    const [ name, setName ] = useState("")
-    const [ description, setDescription ] = useState("")
-    const [ price, setPrice ] = useState(0)
-    const [ category, setCategory ] = useState("")
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault()
-
-        const data = {
-            name,
-            description,
-            price,
-            category
+    const handleRead = async () => {
+        try {
+            const res = await fetch("http://localhost:3000/api/read", {
+                method: "GET",
+            })
+            const result = await res.json()
+            setData(result.data)
+        } catch {
+            alert("Error al leer un producto")
         }
-        
-        setName("")
-        setDescription("")
-        setPrice(0)
-        setCategory("")
+    }
+
+    const addData = (newData: Item) => {
+        setData(prevData => [...prevData, newData])
     }
 
     return (
         <div>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="name">Nombre</label>
-                <input 
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
-                <br />
-                <label htmlFor="description">Descripción</label>
-                <textarea 
-                    id="description" 
-                    className="resize-none"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    required
-                ></textarea>
-                <br />
-                <label htmlFor="price">Precio</label>
-                <input 
-                    id="price"
-                    value={price}
-                    type="number"
-                    step={0.01}
-                    min={0}
-                    onChange={(e) => setPrice(parseFloat(e.target.value))}
-                    required
-                />
-                <br />
-                <label htmlFor="category">Categoría</label>
-                <input 
-                    id="category"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    required
-                 />
-                <br />
-                <Button className="bg-gray-600" type="submit">Añadir plato</Button>
-            </form>
+            <AdminFormInsert onItemAdded={addData} />
+            <AdminMenuTable data={data} />
         </div>
     )
 }

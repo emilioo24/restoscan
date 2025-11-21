@@ -33,7 +33,7 @@ export default () => {
                     </div>
                 ) : (
                     <div>
-                        Añada algún plato a su pedido
+                        Añada algún item a su pedido
                     </div>
                 )
             }

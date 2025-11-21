@@ -1,19 +1,19 @@
 import { useOrderStore } from "@/store/useOrderStore"
 
-interface FoodItem {
-    id: string | number
+interface Item {
+    id: number
     name: string
     description: string
     price: number
     category: string
 }
 
-interface CategoriesProps {
+interface Props {
     title: string
-    food: FoodItem[]
+    food: Item[]
 }
 
-export default ({ title, food }: CategoriesProps) => {
+export default ({ title, food }: Props) => {
     const items = useOrderStore((state: any) => state.items)
     const addItem = useOrderStore((state: any) => state.addItem)
     const decrease = useOrderStore((state: any) => state.decrease)

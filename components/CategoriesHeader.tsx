@@ -1,9 +1,9 @@
-interface CategoriesHeaderProps {
+interface Props {
     categories: string[]
     handleSelector: (category: string) => void
 }
 
-export default ({ categories, handleSelector }: CategoriesHeaderProps) => {
+export default ({ categories, handleSelector }: Props) => {
     return (
         <div>
             <ul className="flex justify-between">

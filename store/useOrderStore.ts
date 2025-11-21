@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
 interface OrderItem {
-  id: string | number
+  id: number
   name: string
   price: number
   quantity: number
@@ -11,7 +11,7 @@ interface OrderItem {
 interface OrderStore {
   items: Record<string | number, OrderItem>
   addItem: (item: Omit<OrderItem, "quantity">) => void
-  decrease: (id: string | number) => void
+  decrease: (id: number) => void
   clear: () => void
 }
 

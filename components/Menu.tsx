@@ -3,25 +3,25 @@ import Categories from "./Categories"
 import CategoriesHeader from "./CategoriesHeader"
 import Total from "./Total"
 
-interface FoodItem {
-    id: string | number
+interface Item {
+    id: number
     name: string
     description: string
     price: number
     category: string
 }
-interface MenuProps {
-    food: FoodItem[]
+interface Props {
+    food: Item[]
 }
 
-export default ({ food }: MenuProps) => {
+export default ({ food }: Props) => {
 
     const categories = [...new Set(food.map((f) => f.category))]
 
     const groupedFood = categories.reduce((acc, category) => {
         acc[category] = food.filter(f => f.category === category)
         return acc
-    }, {} as Record<string, FoodItem[]>)
+    }, {} as Record<string, Item[]>)
 
     const handleSelector = (selection: string) => {
         const target = document.querySelector(`.${selection}`)
