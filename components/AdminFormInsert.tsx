@@ -62,7 +62,6 @@ export default ({ onItemAdded }: Props) => {
             />
             <br />
 
-            
             <label htmlFor="description">Descripción</label>
             <br />
             <textarea 

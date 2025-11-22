@@ -28,7 +28,7 @@ export default () => {
             const result = await res.json()
             setData(result.data)
         } catch {
-            alert("Error al leer un producto")
+            alert("Error al leer todos los items")
         }
     }
 
@@ -40,6 +40,7 @@ export default () => {
         <div>
             <AdminFormInsert onItemAdded={addData} />
             <AdminMenuTable data={data} />
+            <br />
         </div>
     )
 }

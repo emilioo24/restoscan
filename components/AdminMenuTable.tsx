@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link"
 
 interface Item {
@@ -13,6 +14,23 @@ interface Props {
 }
 
 export default ({ data }: Props) => {
+
+    const handleDelete = async (id: number) => {
+        if (!confirm("¿Estás seguro de eliminar este item?")) return
+
+        try {
+            const res = await fetch(`http://localhost:3000/api/delete/${id}`, {
+                method: "DELETE"
+            })
+
+            if (!res.ok) throw new Error('Error al eliminar')
+
+            alert("Item eliminado exitosamente")
+        } catch (error) {
+            alert("Error al eliminar el producto")
+        }
+    }
+
     return (
         <div>
             <h1 className="p-2 text-xl">Items del restaurante</h1>
@@ -36,10 +54,10 @@ export default ({ data }: Props) => {
                                         <td className="border boder-white p-2 text-center">{item.category}</td>
                                         <td className="border boder-white p-2 text-center">${item.price.toLocaleString("es-AR")}</td>
                                         <td className="border boder-white p-2 text-center">
-                                            <Link href={"/admin/crud/edit"} className="bg-yellow-800 p-1 rounded">Editar</Link>
+                                            <Link href={`/admin/crud/edit/${item.id}`} className="bg-yellow-800 p-1 rounded">Editar</Link>
                                         </td>
                                         <td className="border boder-white p-2 text-center">
-                                            <button className="bg-red-800 p-1 rounded">Borrar</button>
+                                            <span onClick={() => handleDelete(item.id)} className="bg-red-800 p-1 rounded cursor-pointer">Borrar</span>
                                         </td>
                                     </tr>
                                 ))
