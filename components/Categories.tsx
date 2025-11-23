@@ -14,9 +14,9 @@ interface Props {
 }
 
 export default ({ title, food }: Props) => {
-    const items = useOrderStore((state: any) => state.items)
-    const addItem = useOrderStore((state: any) => state.addItem)
-    const decrease = useOrderStore((state: any) => state.decrease)
+    const items = useOrderStore((state) => state.items)
+    const addItem = useOrderStore((state) => state.addItem)
+    const decrease = useOrderStore((state) => state.decrease)
 
     return (
         <section className="pt-5">

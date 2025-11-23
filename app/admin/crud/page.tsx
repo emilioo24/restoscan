@@ -2,6 +2,8 @@
 
 import AdminFormInsert from "@/components/AdminFormInsert"
 import AdminMenuTable from "@/components/AdminMenuTable"
+import Notifications from "@/components/Notifications"
+import { useNotification } from "@/store/useNotification"
 import { useState, useEffect } from "react"
 
 interface Item {
@@ -15,6 +17,7 @@ interface Item {
 
 export default () => {
     const [ data, setData ] = useState<Item[]>([])
+    const addNotification = useNotification((state) => state.addNotification)
     
     useEffect(() => {
         handleRead()
@@ -28,7 +31,7 @@ export default () => {
             const result = await res.json()
             setData(result.data)
         } catch {
-            alert("Error al leer todos los items")
+            addNotification("Error al leer todos los items", true)
         }
     }
 
@@ -36,11 +39,16 @@ export default () => {
         setData(prevData => [...prevData, newData])
     }
 
+    const handleDeleteItem = (id: number) => {
+        setData(data.filter((item) => item.id !== id))
+    }
+
     return (
         <div>
             <AdminFormInsert onItemAdded={addData} />
-            <AdminMenuTable data={data} />
+            <AdminMenuTable data={data} onDelete={handleDeleteItem} />
             <br />
+            <Notifications />
         </div>
     )
 }

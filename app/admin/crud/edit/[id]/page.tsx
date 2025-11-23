@@ -1,6 +1,8 @@
 "use client"
 import AdminMenuTable from "@/components/AdminMenuTable"
+import Notifications from "@/components/Notifications"
 import { Button } from "@/components/ui/button"
+import { useNotification } from "@/store/useNotification"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -19,6 +21,7 @@ export default () => {
     const [price, setPrice] = useState(0)
     const [category, setCategory] = useState("")
     const [data, setData] = useState<Item[]>([])
+    const addNotification = useNotification((state) => state.addNotification)
 
     const { id } = useParams()
     
@@ -33,7 +36,7 @@ export default () => {
             setPrice(result.data.price)
             setCategory(result.data.category)
         } catch {
-            alert("Error al leer un item")
+            addNotification("Error al leer un item", true)
         }
     }
 
@@ -45,7 +48,7 @@ export default () => {
             const result = await res.json()
             setData(result.data)
         } catch {
-            alert("Error al leer todos los items")
+            addNotification("Error al leer todos los items", true)
         }
     }
 
@@ -79,15 +82,19 @@ export default () => {
                 item.id === result.data[0].id ? result.data[0] : item
             )
             setData(updatedItems)
-            alert("Item actualizado exitosamente")
+            addNotification("Item editado con éxito", false)
         } catch {
-            alert("Error al editar el item")
+            addNotification("Error al editar el item", true)
         }
 
         setName("")
         setDescription("")
         setPrice(0)
         setCategory("")
+    }
+
+    const handleDeleteItem = (id: number) => {
+        setData(data.filter((item) => item.id !== id))
     }
 
     return (
@@ -157,7 +164,8 @@ export default () => {
             
             <br />
 
-            <AdminMenuTable data={data} />
+            <AdminMenuTable data={data} onDelete={handleDeleteItem} />
+            <Notifications />
             <br />
         </div>
     )

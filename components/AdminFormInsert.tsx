@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button } from "./ui/button"
+import { useNotification } from "@/store/useNotification"
 
 interface Item {
     id: number
@@ -18,6 +19,7 @@ export default ({ onItemAdded }: Props) => {
     const [ description, setDescription ] = useState("")
     const [ price, setPrice ] = useState(0)
     const [ category, setCategory ] = useState("")
+    const addNotification = useNotification((state) => state.addNotification)
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -37,11 +39,10 @@ export default ({ onItemAdded }: Props) => {
                 setDescription("")
                 setPrice(0)
                 setCategory("")
-            } else {
-                alert(`Error: ${result.error}`)
+                addNotification("Item añadido con éxito", false)
             }
         } catch {
-            alert("Error al guardar producto")
+            addNotification("Error al guardar producto", true)
         }
         
     }
