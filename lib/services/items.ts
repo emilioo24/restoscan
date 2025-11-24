@@ -1,41 +1,41 @@
 interface Data {
-    name: string
-    description: string
-    price: number
-    category: string
+  name: string;
+  description: string;
+  price: number;
+  category: string;
 }
 
 import axios from "axios";
 
 const getAll = async () => {
-    const res = await axios.get("/api/items")
-    return res.data.data
-}
+  const res = await axios.get("/api/items");
+  return res.data.data;
+};
 
 const getOne = async (id: any) => {
-    const res = await axios.get(`/api/get/${id}`)
-    return res.data.data
-}
+  const res = await axios.get(`/api/get/${id}`);
+  return res.data.data;
+};
 
 const insert = async (data: Data) => {
-    const res = await axios.post("/api/insert", data)
-    return res.data.data
-}
+  const res = await axios.post("/api/insert", data);
+  return res.data.data;
+};
 
 const update = async (data: Data) => {
-    const res = await axios.put("/api/update", data)
-    return res.data.data
-}
+  const res = await axios.put("/api/update", data);
+  return res.data.data;
+};
 
 const deleteItem = async (id: any) => {
-    const res = await axios.delete(`/api/delete/${id}`)
-    return res.data.data
-}
+  const res = await axios.delete(`/api/delete/${id}`);
+  return res.data.data;
+};
 
 export default {
-    getAll,
-    getOne,
-    insert,
-    update,
-    deleteItem
-}
+  getAll,
+  getOne,
+  insert,
+  update,
+  deleteItem,
+};

@@ -1,3 +1,5 @@
+// ADMIN CRUD PANEL
+
 "use client";
 
 import AdminFormInsert from "@/components/AdminFormInsert";
@@ -5,7 +7,7 @@ import AdminMenuTable from "@/components/AdminMenuTable";
 import Notifications from "@/components/Notifications";
 import { useNotification } from "@/lib/store/useNotification";
 import { useState, useEffect } from "react";
-import items from "@/lib/services/items"
+import items from "@/lib/services/items";
 
 interface Item {
   id: number;
@@ -13,6 +15,7 @@ interface Item {
   description: string;
   category: string;
   price: number;
+  visibility: string;
 }
 
 export default () => {

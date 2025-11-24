@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { useNotification } from "@/lib/store/useNotification";
 import items from "@/lib/services/items";
+import InputField from "./InputField";
 
 interface Item {
   id: number;
@@ -9,6 +10,7 @@ interface Item {
   description: string;
   price: number;
   category: string;
+  visibility: string;
 }
 
 interface Props {
@@ -20,6 +22,7 @@ export default ({ onItemAdded }: Props) => {
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState(0);
   const [category, setCategory] = useState("");
+  const [visibility, setVisibility] = useState("available");
   const addNotification = useNotification((state) => state.addNotification);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,9 +33,9 @@ export default ({ onItemAdded }: Props) => {
         name,
         description,
         price,
-        category
-      }
-      const res = await items.insert(body)
+        category,
+      };
+      const res = await items.insert(body);
 
       if (res) {
         onItemAdded(res[0]);
@@ -52,16 +55,13 @@ export default ({ onItemAdded }: Props) => {
       <h1>Agrega items a tu Menú</h1>
       <br />
 
-      <label htmlFor="name">Nombre</label>
-      <br />
-      <input
-        className="w-full p-2 rounded-xl"
-        id="name"
+      <InputField
+        title={"Nombre"}
         value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
+        htmlFor={"name"}
+        type={"text"}
+        onChange={setName}
       />
-      <br />
 
       <label htmlFor="description">Descripción</label>
       <br />
@@ -74,29 +74,33 @@ export default ({ onItemAdded }: Props) => {
       ></textarea>
       <br />
 
-      <label htmlFor="price">Precio</label>
-      <br />
-      <input
-        className="w-full p-2 rounded-xl"
-        id="price"
+      <InputField
+        title={"Precio"}
         value={price}
-        type="number"
-        step={0.01}
-        min={0}
-        onChange={(e) => setPrice(parseFloat(e.target.value))}
-        required
+        htmlFor={"price"}
+        type={"number"}
+        onChange={setPrice}
       />
-      <br />
 
-      <label htmlFor="category">Categoría</label>
-      <br />
-      <input
-        className="w-full p-2 rounded-xl"
-        id="category"
+      <InputField
+        title={"Categoría"}
         value={category}
-        onChange={(e) => setCategory(e.target.value)}
-        required
+        htmlFor={"category"}
+        type={"text"}
+        onChange={setCategory}
       />
+
+      <label htmlFor="visibility">Visibilidad</label>
+      <br />
+      <select
+        className="w-full p-2 rounded-xl"
+        id="visibility"
+        onChange={(e) => setVisibility(e.target.value)}
+        value={visibility}
+      >
+        <option value="available">Disponible</option>
+        <option value="not available">No disponible</option>
+      </select>
       <br />
       <br />
       <div className="text-center">

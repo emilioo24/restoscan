@@ -1,3 +1,5 @@
+// MENU HOME PAGE
+
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Menu from "@/components/Menu";
@@ -6,7 +8,10 @@ import { createClient } from "@/lib/supabase/server";
 export default async () => {
   const supabase = await createClient();
 
-  const { data: food, error } = await supabase.from("Menu").select();
+  const { data: food, error } = await supabase
+    .from("Menu")
+    .select()
+    .eq("visibility", "available");
 
   if (error) {
     console.error("Error fetching menu:", error);

@@ -9,6 +9,7 @@ interface Item {
   description: string;
   price: number;
   category: string;
+  visibility: string;
 }
 
 interface Props {
@@ -23,13 +24,12 @@ export default ({ data, onDelete }: Props) => {
     if (!confirm("¿Estás seguro de eliminar este item?")) return;
 
     try {
-      const res = await items.deleteItem(id)
+      const res = await items.deleteItem(id);
 
       if (!res) throw new Error("Error al eliminar");
 
       addNotification("Item eliminado exitosamente", false);
       onDelete(id);
-      
     } catch (error) {
       addNotification("Error al eliminar el producto", true);
     }
@@ -46,6 +46,7 @@ export default ({ data, onDelete }: Props) => {
               <td className="border border-white p-2">Descripción</td>
               <td className="border border-white p-2">Categoría</td>
               <td className="border border-white p-2">Precio</td>
+              <td className="border border-white p-2">Disponibilidad</td>
               <td className="border border-white p-2"></td>
               <td className="border border-white p-2"></td>
             </tr>
@@ -58,6 +59,13 @@ export default ({ data, onDelete }: Props) => {
                 </td>
                 <td className="border border-white p-2 text-center">
                   ${item.price.toLocaleString("es-AR")}
+                </td>
+                <td className="border border-white p-2 text-center">
+                  {item.visibility === "available" ? (
+                    <span className="text-green-500">Disponible</span>
+                  ) : (
+                    <span className="text-red-500">No disponible</span>
+                  )}
                 </td>
                 <td className="border border-white p-2 text-center">
                   <Link
