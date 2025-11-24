@@ -1,13 +1,41 @@
 import { useOrderStore } from "@/lib/store/useOrderStore";
+import { Button } from "./ui/button";
+import { useState } from "react";
+import { useNotification } from "@/lib/store/useNotification";
+import items from "@/lib/services/items";
+import { useParams } from "next/navigation";
 
 export default () => {
-  const items = useOrderStore((state) => state.items);
+  const itemsData = useOrderStore((state) => state.items);
+  const clearItems = useOrderStore((state) => state.clear)
+  const addNotification = useNotification((state) => state.addNotification)
+  const [note, setNote] = useState("");
 
-  const itemsArray = Object.values(items);
+  const { table } = useParams()
+
+  const itemsArray = Object.values(itemsData);
 
   const total = itemsArray.reduce((sum, item) => {
     return sum + item.price * item.quantity;
   }, 0);
+
+  const SendOrder = async () => {
+    const order = {
+      table,
+      note,
+      items: itemsArray
+    };
+    try {
+      const res = await items.insertOrder(order)
+      if (res) {
+        setNote("")
+        addNotification("Su pedido ha sido enviado con éxito", false)
+        clearItems()
+      }
+    } catch {
+      addNotification("Error al realizar el pedido", true)
+    }
+  };
 
   return (
     <div className="mt-10">
@@ -26,7 +54,22 @@ export default () => {
       <br />
       {itemsArray.length > 0 ? (
         <div>
-          <button>Realizar pedido</button>
+          <label htmlFor="note">Notas adicionales:</label>
+          <br />
+          <input
+            className="w-full p-2 rounded"
+            id="note"
+            value={note}
+            placeholder="Quiero la hamburguesa sin pepino..."
+            onChange={(e) => setNote(e.target.value)}
+          />
+          <br />
+          <br />
+          <div className="text-center">
+            <Button onClick={SendOrder} className="bg-gray-600 rounded">
+              Realizar pedido
+            </Button>
+          </div>
         </div>
       ) : (
         <div>Añada algún item a su pedido</div>

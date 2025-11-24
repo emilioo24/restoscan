@@ -1,3 +1,4 @@
+"use client";
 import { useNotification } from "@/lib/store/useNotification";
 
 export default () => {

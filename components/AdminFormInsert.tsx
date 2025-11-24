@@ -104,7 +104,7 @@ export default ({ onItemAdded }: Props) => {
       <br />
       <br />
       <div className="text-center">
-        <Button className="bg-gray-600" type="submit">
+        <Button className="bg-gray-600 rounded" type="submit">
           Añadir item
         </Button>
       </div>

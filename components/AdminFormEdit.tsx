@@ -127,13 +127,13 @@ export default ({ id, onEdit }: Props) => {
       <br />
       <br />
       <div className="text-center">
-        <Button className="bg-gray-600" type="submit">
+        <Button className="bg-gray-600 rounded" type="submit">
           Editar item
         </Button>
         <br />
         <br />
         <Link href={"/admin/crud"}>
-          <Button className="bg-gray-600">Agrega items →</Button>
+          <Button className="bg-gray-600 rounded">Agrega items →</Button>
         </Link>
       </div>
     </form>

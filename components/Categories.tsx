@@ -33,20 +33,26 @@ export default ({ title, food }: Props) => {
               <td className="text-right">${f.price.toLocaleString("es-AR")}</td>
               <td className="text-right">
                 <button
+                  className="px-2 mx-2 bg-green-600 rounded"
                   onClick={() =>
                     addItem({ id: f.id, name: f.name, price: f.price })
                   }
                 >
-                  +
+                  <b>+</b>
                 </button>
 
                 <input
-                  className="w-10 text-center"
+                  className="w-10 text-center bg-black"
                   value={items[f.id]?.quantity || 0}
                   readOnly
                 />
 
-                <button onClick={() => decrease(f.id)}>-</button>
+                <button
+                  className="px-2 mx-2 bg-red-600 rounded"
+                  onClick={() => decrease(f.id)}
+                >
+                  <b>-</b>
+                </button>
               </td>
             </tr>
           ))}

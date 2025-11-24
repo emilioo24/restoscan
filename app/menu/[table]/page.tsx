@@ -3,6 +3,7 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Menu from "@/components/Menu";
+import Notifications from "@/components/Notifications";
 import { createClient } from "@/lib/supabase/server";
 
 export default async () => {
@@ -36,6 +37,7 @@ export default async () => {
 
   return (
     <div className="default">
+      <Notifications />
       <Header />
       <Menu food={food} />
       <Footer />

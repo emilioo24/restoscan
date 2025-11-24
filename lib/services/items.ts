@@ -32,10 +32,16 @@ const deleteItem = async (id: any) => {
   return res.data.data;
 };
 
+const insertOrder = async (data: any) => {
+  const res = await axios.post("/api/uploadOrder", data)
+  return res.data.data
+}
+
 export default {
   getAll,
   getOne,
   insert,
   update,
   deleteItem,
+  insertOrder
 };
