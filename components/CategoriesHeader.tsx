@@ -1,20 +1,22 @@
 interface Props {
-    categories: string[]
-    handleSelector: (category: string) => void
+  categories: string[];
+  handleSelector: (category: string) => void;
 }
 
 export default ({ categories, handleSelector }: Props) => {
-    return (
-        <div>
-            <ul className="flex justify-between">
-                {
-                    categories.map((category) => (
-                        <li key={category} className="uppercase cursor-pointer" onClick={() => handleSelector(category)}>
-                            {category}
-                        </li>
-                    ))
-                }
-            </ul>
-        </div>
-    )
-}
+  return (
+    <div>
+      <ul className="flex justify-between">
+        {categories.map((category) => (
+          <li
+            key={category}
+            className="uppercase cursor-pointer"
+            onClick={() => handleSelector(category)}
+          >
+            {category}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
