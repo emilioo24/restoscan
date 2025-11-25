@@ -7,7 +7,7 @@ interface Props {
 }
 
 export default ({ title, value, htmlFor, type, onChange }: Props) => {
-  return type === "text" ? (
+  return type !== "number" ? (
     <>
       <label htmlFor={htmlFor}>{title}</label>
       <br />
@@ -32,7 +32,7 @@ export default ({ title, value, htmlFor, type, onChange }: Props) => {
         value={value}
         step={0.01}
         min={0}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => onChange(Number(e.target.value))}
         required
       />
       <br />

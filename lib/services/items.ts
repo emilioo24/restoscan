@@ -47,6 +47,11 @@ const updateOrder = async (data: any) => {
   return res.data.data;
 };
 
+const singIn = async (data: any) => {
+  const res = await axios.post("/api/singin", data);
+  return res.data.data;
+};
+
 export default {
   getAll,
   getOne,
@@ -56,4 +61,5 @@ export default {
   insertOrder,
   getOrders,
   updateOrder,
+  singIn,
 };

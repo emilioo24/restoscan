@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useNotification } from "@/lib/store/useNotification";
 import items from "@/lib/services/items";
 import { useParams } from "next/navigation";
+import InputField from "./InputField";
 
 export default () => {
   const itemsData = useOrderStore((state) => state.items);
@@ -21,14 +22,14 @@ export default () => {
 
   const SendOrder = async () => {
     const currentDay = new Date();
-    const currentHour = `${currentDay.getHours()}:${currentDay.getMinutes()}`
+    const currentHour = `${currentDay.getHours()}:${currentDay.getMinutes()}`;
 
     const order = {
       table,
       note,
       items: itemsArray,
       created_at: currentHour,
-      status_pay: "pending"
+      status_pay: "pending",
     };
     try {
       const res = await items.insertOrder(order);
@@ -59,14 +60,12 @@ export default () => {
       <br />
       {itemsArray.length > 0 ? (
         <div>
-          <label htmlFor="note">Notas adicionales:</label>
-          <br />
-          <input
-            className="w-full p-2 rounded"
-            id="note"
+          <InputField
+            title="Notas adicionales:"
             value={note}
-            placeholder="Quiero la hamburguesa sin pepino..."
-            onChange={(e) => setNote(e.target.value)}
+            htmlFor="note"
+            type="text"
+            onChange={setNote}
           />
           <br />
           <br />
