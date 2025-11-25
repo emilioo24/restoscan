@@ -27,7 +27,8 @@ export default () => {
       table,
       note,
       items: itemsArray,
-      created_at: currentHour
+      created_at: currentHour,
+      status_pay: "pending"
     };
     try {
       const res = await items.insertOrder(order);

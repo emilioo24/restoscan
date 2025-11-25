@@ -8,7 +8,7 @@ export default () => {
 
   return message ? (
     <div
-      className={`fixed ${color} z-50 right-4 top-4 p-2 rounded-xl border-2 border-green-400`}
+      className={`fixed ${color} z-50 right-4 top-4 p-2 rounded-xl border-2 border-white`}
     >
       {message}
     </div>

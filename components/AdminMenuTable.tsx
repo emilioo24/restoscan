@@ -1,6 +1,4 @@
 "use client";
-import items from "@/lib/services/items";
-import { useNotification } from "@/lib/store/useNotification";
 import Link from "next/link";
 
 interface Item {
@@ -18,23 +16,6 @@ interface Props {
 }
 
 export default ({ data, onDelete }: Props) => {
-  const addNotification = useNotification((state) => state.addNotification);
-
-  const handleDelete = async (id: number) => {
-    if (!confirm("¿Estás seguro de eliminar este item?")) return;
-
-    try {
-      const res = await items.deleteItem(id);
-
-      if (!res) throw new Error("Error al eliminar");
-
-      addNotification("Item eliminado exitosamente", false);
-      onDelete(id);
-    } catch (error) {
-      addNotification("Error al eliminar el producto", true);
-    }
-  };
-
   return (
     <div>
       <h1 className="p-2 text-xl">Items del restaurante</h1>
@@ -77,7 +58,7 @@ export default ({ data, onDelete }: Props) => {
                 </td>
                 <td className="border border-white p-2 text-center">
                   <span
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => onDelete(item.id)}
                     className="bg-red-800 p-1 rounded cursor-pointer"
                   >
                     Borrar

@@ -23,7 +23,7 @@ const insert = async (data: Data) => {
 };
 
 const update = async (data: Data) => {
-  const res = await axios.put("/api/update", data);
+  const res = await axios.put("/api/updateItem", data);
   return res.data.data;
 };
 
@@ -33,19 +33,19 @@ const deleteItem = async (id: any) => {
 };
 
 const insertOrder = async (data: any) => {
-  const res = await axios.post("/api/uploadOrder", data)
-  return res.data.data
-}
+  const res = await axios.post("/api/uploadOrder", data);
+  return res.data.data;
+};
 
 const getOrders = async () => {
-  const res = await axios.get("/api/orders")
-  return res.data.data
-}
+  const res = await axios.get("/api/orders");
+  return res.data.data;
+};
 
 const updateOrder = async (data: any) => {
-  const res = await axios.put("/api/updateOrder", data)
-  return res.data.data
-}
+  const res = await axios.put("/api/updateOrder", data);
+  return res.data.data;
+};
 
 export default {
   getAll,
@@ -55,5 +55,5 @@ export default {
   deleteItem,
   insertOrder,
   getOrders,
-  updateOrder
+  updateOrder,
 };

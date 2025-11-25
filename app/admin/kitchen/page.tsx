@@ -1,5 +1,8 @@
 "use client";
+import AdminKitchenTable from "@/components/AdminKitchenTable";
+import Notifications from "@/components/Notifications";
 import items from "@/lib/services/items";
+import { useNotification } from "@/lib/store/useNotification";
 import { useEffect, useState } from "react";
 
 interface Item {
@@ -15,13 +18,19 @@ interface Data {
   created_at: string;
   completed_at: string;
   status: string;
+  status_pay: string;
 }
 
 export default () => {
   const [data, setData] = useState<Data[]>([]);
+  const addNotification = useNotification((state) => state.addNotification);
 
   useEffect(() => {
     readOrders();
+
+    setInterval(() => {
+      readOrders();
+    }, 3000);
   }, []);
 
   const readOrders = async () => {
@@ -37,79 +46,31 @@ export default () => {
     const res = await items.updateOrder(body);
     if (res) {
       setData(data.map((item: any) => (item.id === res[0].id ? res[0] : item)));
+      addNotification("Pedido completado con éxito", false);
+    }
+  };
+
+  const handlePay = async (orderId: number) => {
+    const body = {
+      id: orderId,
+      status_pay: "paid",
+    };
+    const res = await items.updateOrder(body);
+    if (res) {
+      setData(data.map((item: any) => (item.id === res[0].id ? res[0] : item)));
+      addNotification("Pedido pagado con éxito", false);
     }
   };
 
   return (
     <div>
       <h1 className="p-2 text-xl">Pedidos</h1>
-      <table className="w-full border-collapse border border-white">
-        <tbody>
-          <tr className="bg-gray-800">
-            <td className="border border-white p-2 text-center">N°</td>
-            <td className="border border-white p-2 text-center">Mesa</td>
-            <td className="border border-white p-2 text-center">Pedido</td>
-            <td className="border border-white p-2 text-center">
-              Notas adicionales
-            </td>
-            <td className="border border-white p-2 text-center">Hora creado</td>
-            <td className="border border-white p-2 text-center">
-              Hora completado
-            </td>
-            <td className="border border-white p-2 text-center">Estado</td>
-            <td className="border border-white p-2 text-center"></td>
-          </tr>
-
-          {data.map((order) => (
-            <tr key={order.id}>
-              <td className="border border-white p-2 text-center">
-                {order.id}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.table}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.items.map((i: any) => (
-                  <span key={i.id}>
-                    <span>
-                      - {i.name} x{i.quantity}
-                    </span>
-                    <br />
-                  </span>
-                ))}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.note}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.created_at}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.completed_at}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.status === "in process" ? (
-                  <span className="text-yellow-500">En proceso</span>
-                ) : (
-                  <span className="text-green-500">Completado</span>
-                )}
-              </td>
-              <td className="border border-white p-2 text-center">
-                {order.status === "in process" ? (
-                  <span
-                    onClick={() => handleComplete(order.id)}
-                    className="bg-blue-800 p-1 rounded cursor-pointer"
-                  >
-                    Completar
-                  </span>
-                ) : (
-                  "-"
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Notifications />
+      <AdminKitchenTable
+        orderData={data}
+        onComplete={handleComplete}
+        onPay={handlePay}
+      />
     </div>
   );
 };
