@@ -15,7 +15,6 @@ export default async () => {
     .eq("visibility", "available");
 
   if (error) {
-    console.error("Error fetching menu:", error);
     return (
       <div className="default">
         <Header />

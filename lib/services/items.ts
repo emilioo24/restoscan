@@ -37,11 +37,17 @@ const insertOrder = async (data: any) => {
   return res.data.data
 }
 
+const getOrders = async () => {
+  const res = await axios.get("/api/orders")
+  return res.data.data
+}
+
 export default {
   getAll,
   getOne,
   insert,
   update,
   deleteItem,
-  insertOrder
+  insertOrder,
+  getOrders
 };

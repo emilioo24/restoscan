@@ -7,11 +7,11 @@ import { useParams } from "next/navigation";
 
 export default () => {
   const itemsData = useOrderStore((state) => state.items);
-  const clearItems = useOrderStore((state) => state.clear)
-  const addNotification = useNotification((state) => state.addNotification)
+  const clearItems = useOrderStore((state) => state.clear);
+  const addNotification = useNotification((state) => state.addNotification);
   const [note, setNote] = useState("");
 
-  const { table } = useParams()
+  const { table } = useParams();
 
   const itemsArray = Object.values(itemsData);
 
@@ -20,20 +20,24 @@ export default () => {
   }, 0);
 
   const SendOrder = async () => {
+    const currentDay = new Date();
+    const currentHour = `${currentDay.getHours()}:${currentDay.getMinutes()}`
+
     const order = {
       table,
       note,
-      items: itemsArray
+      items: itemsArray,
+      created_at: currentHour
     };
     try {
-      const res = await items.insertOrder(order)
+      const res = await items.insertOrder(order);
       if (res) {
-        setNote("")
-        addNotification("Su pedido ha sido enviado con éxito", false)
-        clearItems()
+        setNote("");
+        addNotification("Su pedido ha sido enviado con éxito", false);
+        clearItems();
       }
     } catch {
-      addNotification("Error al realizar el pedido", true)
+      addNotification("Error al realizar el pedido", true);
     }
   };
 
