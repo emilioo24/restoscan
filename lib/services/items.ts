@@ -52,6 +52,16 @@ const singIn = async (data: any) => {
   return res.data.data;
 };
 
+const getSession = async () => {
+  const res = await axios.get("/api/getSession");
+  return res.data.res.data.session;
+};
+
+const singOut = async () => {
+  const res = await axios.post("api/singout", {});
+  return res.data.data;
+};
+
 export default {
   getAll,
   getOne,
@@ -62,4 +72,6 @@ export default {
   getOrders,
   updateOrder,
   singIn,
+  getSession,
+  singOut,
 };
