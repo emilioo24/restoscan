@@ -33,7 +33,7 @@ export default ({
   button,
 }: Props) => {
   return (
-    <form className="pt-10 mx-[40%]" onSubmit={onSubmit}>
+    <form className="pt-10 mx-[30%]" onSubmit={onSubmit}>
       <h1>{title}</h1>
       <br />
 

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 export const POST = async (req: Request) => {
   const body = await req.json();
+  console.log(body)
 
   const supabase = await createClient()
   const { data, error } = await supabase.auth.signInWithPassword({

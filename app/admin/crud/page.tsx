@@ -7,6 +7,8 @@ import { useNotification } from "@/lib/store/useNotification";
 import { useState, useEffect } from "react";
 import items from "@/lib/services/items";
 import AdminForm from "@/components/AdminForm";
+import AdminLeftHeader from "@/components/AdminLeftHeader";
+import AdminTopHeader from "@/components/AdminTopHeader";
 
 interface Item {
   id: number;
@@ -48,7 +50,7 @@ export default () => {
         description,
         price,
         category,
-        visibility
+        visibility,
       };
       const res = await items.insert(body);
 
@@ -80,25 +82,33 @@ export default () => {
   };
 
   return (
-    <div>
-      <AdminForm
-        onSubmit={addItem}
-        name={name}
-        description={description}
-        price={price}
-        category={category}
-        visibility={visibility}
-        onNameChange={setName}
-        onDescriptionChange={setDescription}
-        onPriceChange={setPrice}
-        onCategoryChange={setCategory}
-        onVisibilityChange={setVisibility}
-        title="Agrega items a tu Menú"
-        button="Añadir item"
-      />
-      <AdminMenuTable data={data} onDelete={handleDeleteItem} />
-      <br />
-      <Notifications />
-    </div>
+    <>
+      <AdminTopHeader />
+      <div className="flex justify-between">
+        <div>
+          <AdminLeftHeader />
+        </div>
+        <div className="w-[90%] m-2">
+          <AdminForm
+            onSubmit={addItem}
+            name={name}
+            description={description}
+            price={price}
+            category={category}
+            visibility={visibility}
+            onNameChange={setName}
+            onDescriptionChange={setDescription}
+            onPriceChange={setPrice}
+            onCategoryChange={setCategory}
+            onVisibilityChange={setVisibility}
+            title="Agrega items a tu Menú"
+            button="Añadir item"
+          />
+          <AdminMenuTable data={data} onDelete={handleDeleteItem} />
+          <br />
+          <Notifications />
+        </div>
+      </div>
+    </>
   );
 };

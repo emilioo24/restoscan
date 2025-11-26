@@ -47,8 +47,8 @@ const updateOrder = async (data: any) => {
   return res.data.data;
 };
 
-const singIn = async (data: any) => {
-  const res = await axios.post("/api/singin", data);
+const signIn = async (data: any) => {
+  const res = await axios.post("/api/signin", data);
   return res.data.data;
 };
 
@@ -57,8 +57,28 @@ const getSession = async () => {
   return res.data.res.data.session;
 };
 
-const singOut = async () => {
-  const res = await axios.post("api/singout", {});
+const signOut = async () => {
+  const res = await axios.post("api/signout", {});
+  return res.data.data;
+};
+
+const getTables = async () => {
+  const res = await axios.get("/api/getTables");
+  return res.data.data;
+};
+
+const insertTable = async (data: any) => {
+  const res = await axios.post("/api/insertTable", data);
+  return res.data.data;
+};
+
+const deleteTable = async (id: number) => {
+  const res = await axios.delete(`/api/deleteTable/${id}`);
+  return res.data.data;
+};
+
+const getOneTable = async (id: number) => {
+  const res = await axios.get(`/api/getOneTable/${id}`);
   return res.data.data;
 };
 
@@ -71,7 +91,11 @@ export default {
   insertOrder,
   getOrders,
   updateOrder,
-  singIn,
+  signIn,
   getSession,
-  singOut,
+  signOut,
+  getTables,
+  insertTable,
+  deleteTable,
+  getOneTable,
 };
