@@ -29,9 +29,10 @@ export default () => {
       items: itemsArray,
       created_at: currentHour,
       status_pay: "pending",
+      db: "Orders"
     };
     try {
-      const res = await items.insertOrder(order);
+      const res = await items.upsert(order);
       if (res) {
         setNote("");
         addNotification("Su pedido ha sido enviado con éxito", false);

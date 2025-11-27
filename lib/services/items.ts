@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const getAll = async (db: string) => {
-  const res = await axios.get(`/api/gett/${db}`);
+  const res = await axios.get(`/api/getall/${db}`);
   return res.data.data;
 };
 
@@ -16,22 +16,12 @@ const upsert = async (data: any) => {
 };
 
 const deleteOne = async (id: number, db: string) => {
-  const res = await axios.delete(`/api/delete/${id}&${db}`)
+  const res = await axios.delete(`/api/delete/${db}?id=${id}`)
   return res.data.data
 }
 
-const insertOrder = async (data: any) => {
-  const res = await axios.post("/api/uploadOrder", data);
-  return res.data.data;
-};
-
-const getOrders = async () => {
-  const res = await axios.get("/api/orders");
-  return res.data.data;
-};
-
 const updateOrder = async (data: any) => {
-  const res = await axios.put("/api/updateOrder", data);
+  const res = await axios.put("/api/updateorder", data);
   return res.data.data;
 };
 
@@ -55,8 +45,6 @@ export default {
   getOne,
   upsert,
   deleteOne,
-  insertOrder,
-  getOrders,
   updateOrder,
   signIn,
   getSession,

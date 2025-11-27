@@ -34,7 +34,7 @@ export default () => {
   }, []);
 
   const readOrders = async () => {
-    const orders = await items.getOrders();
+    const orders = await items.getAll("Orders");
     setData(orders);
   };
 

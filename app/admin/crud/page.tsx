@@ -46,12 +46,13 @@ export default () => {
     e.preventDefault();
     try {
       const body = {
-        id,
+        id: id ? id : data.length + 1 ,
         name,
         description,
         price,
         category,
         visibility,
+        db: "Menu"
       };
       const res = await items.upsert(body);
       if (res) {
@@ -60,7 +61,7 @@ export default () => {
         setPrice(0);
         setCategory("");
         setVisibility("");
-        addNotification("Item añadido con éxito", false);
+        addNotification("Item guardado con éxito", false);
       }
       setData((prevData) => {
         const updated = res[0];
@@ -71,7 +72,7 @@ export default () => {
         return [...prevData, updated];
       });
     } catch {
-      addNotification("Error al guardar producto", true);
+      addNotification("Error al guardar el item", true);
     }
   };
 
@@ -79,7 +80,7 @@ export default () => {
     if (!confirm("¿Estás seguro de eliminar este item?")) return;
 
     try {
-      const res = await items.deleteItem(id);
+      const res = await items.deleteOne(id, "Menu");
       if (!res) throw new Error("Error al eliminar");
       addNotification("Item eliminado exitosamente", false);
       setData(data.filter((item) => item.id !== id));

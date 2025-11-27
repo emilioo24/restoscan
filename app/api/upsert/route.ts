@@ -7,7 +7,7 @@ export const POST = async (req: Request) => {
 
   const { data, error } = await supabase
     .from(db)
-    .upsert(body, { onConflict: "id" })
+    .upsert(body, { onConflict: body.id ? "id" : "number" })
     .select();
 
   if (error) {

@@ -3,14 +3,15 @@ import { NextResponse } from "next/server";
 
 export const DELETE = async (
   req: Request,
-  context: { params: Promise<{ id: number }> }
+  context: { params: Promise<{ db: string }> }
 ) => {
   const supabase = await createClient();
-
-  const { id } = await context.params;
+  const { db } = await context.params;
+  const { searchParams } = new URL(req.url)
+  const id = searchParams.get("id")
 
   const { data, error } = await supabase
-    .from("Menu")
+    .from(db)
     .delete()
     .eq("id", id)
     .select();

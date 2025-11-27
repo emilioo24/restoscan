@@ -50,6 +50,7 @@ export default () => {
         area,
         status,
         capacity,
+        db: "Tables"
       };
       const res = await items.upsert(body);
       if (!res) {
@@ -66,6 +67,10 @@ export default () => {
         }
         return [...prevData, updated];
       });
+      setNumber(0)
+      setArea("")
+      setCapacity(0)
+      setStatus("")
     } catch {
       addNotification("Error con el servidor", true);
     }
@@ -196,7 +201,7 @@ export default () => {
                   <td className="border border-white p-2 text-center">
                     <Link
                       className="bg-blue-800 rounded p-1"
-                      href={`/api/qr/${table.id}`}
+                      href={`/api/qr/${table.number}`}
                     >
                       Descargar
                     </Link>

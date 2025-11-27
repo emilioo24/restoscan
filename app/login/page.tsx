@@ -26,6 +26,8 @@ export default () => {
         "El correo electrónico o la contraseña son incorrectos",
         true
       );
+      setEmail("")
+      setPassword("")
     }
   };
 
