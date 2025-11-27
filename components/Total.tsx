@@ -13,7 +13,6 @@ export default () => {
   const [note, setNote] = useState("");
 
   const { table } = useParams();
-
   const itemsArray = Object.values(itemsData);
 
   const total = itemsArray.reduce((sum, item) => {

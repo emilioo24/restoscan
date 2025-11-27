@@ -1,17 +1,22 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
-export const PUT = async (req: Request) => {
+export const GET = async (
+  req: Request,
+  context: { params: Promise<{ db: string }> }
+) => {
   const supabase = await createClient();
+  const { searchParams } = new URL(req.url)
+  const id = searchParams.get("id")
 
-  const body = await req.json();
-  const { id, name, description, price, category, visibility } = body;
+  const { db } = await context.params;
+  console.log(id)
 
   const { data, error } = await supabase
-    .from("Menu")
-    .update({ name, description, price, category, visibility })
+    .from(db)
+    .select("*")
     .eq("id", id)
-    .select();
+    .single();
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });

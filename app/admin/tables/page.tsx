@@ -28,7 +28,7 @@ export default () => {
 
   const getAllTables = async () => {
     try {
-      const res = await items.getTables();
+      const res = await items.getAll("Tables");
       if (!res) {
         addNotification("Error al leer las mesas", true);
       }
@@ -51,11 +51,11 @@ export default () => {
         status,
         capacity,
       };
-      const res = await items.insertTable(body);
+      const res = await items.upsert(body);
       if (!res) {
         addNotification("Error al insertar", true);
       }
-      addNotification("Mesa creada con éxito", false);
+      addNotification("Mesa guardada con éxito", false);
       setTables((prevData) => {
         const updated = res[0];
         const exists = prevData.some((t) => t.number === updated.number);
@@ -75,7 +75,7 @@ export default () => {
     if (!confirm("¿Estás seguro de eliminar esta mesa?")) return;
 
     try {
-      const res = await items.deleteTable(id);
+      const res = await items.deleteOne(id, "Tables");
       if (!res) throw new Error("Error al eliminar");
       addNotification("Mesa eliminada exitosamente", false);
       setTables(tables.filter((table) => table.id !== id));
@@ -86,7 +86,7 @@ export default () => {
 
   const handleEdit = async (id: number) => {
     try {
-      const res = await items.getOneTable(id);
+      const res = await items.getOne(id, "Tables");
       if (res) {
         setNumber(res.number);
         setArea(res.area);
@@ -149,7 +149,9 @@ export default () => {
             </select>
             <br />
             <br />
-            <Button className="bg-gray-800 rounded">Crear mesa</Button>
+            <div className="text-center">
+              <Button className="bg-gray-800 rounded">Guardar</Button>
+            </div>
           </form>
 
           <br />

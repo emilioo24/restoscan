@@ -5,7 +5,7 @@ export const POST = async (req: Request) => {
   const supabase = await createClient();
   const body = await req.json();
 
-  const { data, error } = await supabase.from("Orders").insert([body]).select();
+  const { data, error } = await supabase.from("Orders").insert(body).select();
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });

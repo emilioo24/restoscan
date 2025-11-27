@@ -12,10 +12,11 @@ interface Item {
 
 interface Props {
   data: Item[];
+  onEdit: (id: number) => void
   onDelete: (id: number) => void;
 }
 
-export default ({ data, onDelete }: Props) => {
+export default ({ data, onEdit, onDelete }: Props) => {
   return (
     <div>
       <h1 className="p-2 text-xl">Items del restaurante</h1>
@@ -49,12 +50,12 @@ export default ({ data, onDelete }: Props) => {
                   )}
                 </td>
                 <td className="border border-white p-2 text-center">
-                  <Link
-                    href={`/admin/crud/edit/${item.id}`}
-                    className="bg-yellow-800 p-1 rounded"
+                  <span
+                    onClick={() => onEdit(item.id)}
+                    className="bg-yellow-800 p-1 rounded cursor-pointer"
                   >
                     Editar
-                  </Link>
+                  </span>
                 </td>
                 <td className="border border-white p-2 text-center">
                   <span

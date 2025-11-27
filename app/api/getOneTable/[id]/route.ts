@@ -11,7 +11,7 @@ export const GET = async (
 
   const { data, error } = await supabase
     .from("Tables")
-    .select("*")
+    .select()
     .eq("id", id)
     .single();
 

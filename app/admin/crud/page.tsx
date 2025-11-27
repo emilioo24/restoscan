@@ -20,6 +20,7 @@ interface Item {
 }
 
 export default () => {
+  const [id, setId] = useState(null);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState(0);
@@ -34,7 +35,7 @@ export default () => {
 
   const handleRead = async () => {
     try {
-      const res = await items.getAll();
+      const res = await items.getAll("Menu");
       setData(res);
     } catch {
       addNotification("Error al leer todos los items", true);
@@ -43,19 +44,17 @@ export default () => {
 
   const addItem = async (e: React.FormEvent) => {
     e.preventDefault();
-
     try {
       const body = {
+        id,
         name,
         description,
         price,
         category,
         visibility,
       };
-      const res = await items.insert(body);
-
+      const res = await items.upsert(body);
       if (res) {
-        setData((prevData) => [...prevData, res[0]]);
         setName("");
         setDescription("");
         setPrice(0);
@@ -63,6 +62,14 @@ export default () => {
         setVisibility("");
         addNotification("Item añadido con éxito", false);
       }
+      setData((prevData) => {
+        const updated = res[0];
+        const exists = prevData.some((i) => i.id === updated.id);
+        if (exists) {
+          return prevData.map((i) => (i.id === updated.id ? updated : i));
+        }
+        return [...prevData, updated];
+      });
     } catch {
       addNotification("Error al guardar producto", true);
     }
@@ -78,6 +85,22 @@ export default () => {
       setData(data.filter((item) => item.id !== id));
     } catch (error) {
       addNotification("Error al eliminar el producto", true);
+    }
+  };
+
+  const handleEditItem = async (id: number) => {
+    try {
+      const res = await items.getOne(id, "Menu");
+      if (res) {
+        setId(res.id);
+        setName(res.name);
+        setDescription(res.description);
+        setPrice(res.price);
+        setCategory(res.category);
+        setVisibility(res.visibility);
+      }
+    } catch {
+      addNotification("Error con el servidor", true);
     }
   };
 
@@ -101,10 +124,14 @@ export default () => {
             onPriceChange={setPrice}
             onCategoryChange={setCategory}
             onVisibilityChange={setVisibility}
-            title="Agrega items a tu Menú"
-            button="Añadir item"
+            title="Agrega o edita items de tu Menú"
+            button="Guardar"
           />
-          <AdminMenuTable data={data} onDelete={handleDeleteItem} />
+          <AdminMenuTable
+            data={data}
+            onEdit={handleEditItem}
+            onDelete={handleDeleteItem}
+          />
           <br />
           <Notifications />
         </div>

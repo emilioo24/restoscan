@@ -3,7 +3,6 @@ import { useNotification } from "@/lib/store/useNotification";
 
 export default () => {
   const { message, isError } = useNotification((state) => state.notification);
-
   const color = isError ? "bg-red-600" : "bg-green-600";
 
   return message ? (
