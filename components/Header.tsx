@@ -8,7 +8,7 @@ export default () => {
           <Link href={"/"}>Inicio</Link>
         </li>
         <li className="p-2">
-          <Link href={"/menu"}>Menu</Link>
+          <Link href={"/reserve"}>Reservar</Link>
         </li>
       </ul>
     </header>

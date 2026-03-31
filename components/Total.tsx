@@ -21,7 +21,8 @@ export default () => {
 
   const SendOrder = async () => {
     const currentDay = new Date();
-    const currentHour = `${currentDay.getHours()}:${currentDay.getMinutes()}`;
+    const pad = (n: number) => n.toString().padStart(2, "0");
+    const currentHour = `${pad(currentDay.getHours())}:${pad(currentDay.getMinutes())}`;
 
     const order = {
       table,

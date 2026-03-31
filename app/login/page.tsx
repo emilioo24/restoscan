@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default () => {
-  const [email, setEmail] = useState("");
+  const [user, setUser] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter()
   const addNotification = useNotification((state) => state.addNotification);
@@ -17,16 +17,16 @@ export default () => {
     e.preventDefault();
 
     try {
-      const res = await items.signIn({ email, password });
+      const res = await items.signIn({ user, password });
       if (res) {
         router.push("/admin")
       }
     } catch {
       addNotification(
-        "El correo electrónico o la contraseña son incorrectos",
+        "Usuario o contraseña incorrectos",
         true
       );
-      setEmail("")
+      setUser("")
       setPassword("")
     }
   };
@@ -37,11 +37,11 @@ export default () => {
       <h1 className="p-5 text-center">Ingresar como administrador</h1>
       <form onSubmit={login} className="mx-[35%]">
         <InputField
-          title="Correo Electrónico"
-          value={email}
-          htmlFor="email"
-          type="email"
-          onChange={setEmail}
+          title="Usuario"
+          value={user}
+          htmlFor="user"
+          type="text"
+          onChange={setUser}
         />
         <br />
         <br />

@@ -1,16 +1,15 @@
-import { createClient } from "@/lib/supabase/server";
+import { verifyToken } from "@/lib/auth";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export const GET = async () => {
-  const supabase = await createClient();
+  const cookieStore = await cookies();
+  const token = cookieStore.get("admin_session")?.value;
 
-  const res = await supabase.auth.getSession();
-  
-  if (!res) {
-    return NextResponse.json(
-      { error: "Error al cargar datos" },
-      { status: 500 }
-    );
+  if (!token) {
+    return NextResponse.json({ data: null }, { status: 200 });
   }
-  return NextResponse.json({ res }, { status: 200 });
+
+  const payload = await verifyToken(token);
+  return NextResponse.json({ data: payload }, { status: 200 });
 };

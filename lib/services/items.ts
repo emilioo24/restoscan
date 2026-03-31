@@ -32,11 +32,21 @@ const signIn = async (data: any) => {
 
 const getSession = async () => {
   const res = await axios.get("/api/getSession");
-  return res.data.res.data.session;
+  return res.data.data; // { id, user, exp }
 };
 
 const signOut = async () => {
-  const res = await axios.post("api/signout", {});
+  const res = await axios.post("/api/signout", {});
+  return res.data.data;
+};
+
+const changePassword = async (password: string) => {
+  const res = await axios.put("/api/account", { password });
+  return res.data.data;
+};
+
+const update = async (data: any) => {
+  const res = await axios.put("/api/update", data);
   return res.data.data;
 };
 
@@ -46,7 +56,9 @@ export default {
   upsert,
   deleteOne,
   updateOrder,
+  update,
   signIn,
   getSession,
   signOut,
+  changePassword,
 };

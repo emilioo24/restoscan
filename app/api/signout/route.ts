@@ -1,13 +1,12 @@
-import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
 export const POST = async () => {
-    const supabase = await createClient()
-    
-    const res = await supabase.auth.signOut()
-
-    if (!res) {
-        return NextResponse.json({ error: "Error al cerrar sesión" }, { status: 500 })
-    }
-    return NextResponse.json({ res })
-}
+  const response = NextResponse.json({ data: true }, { status: 200 });
+  response.cookies.set("admin_session", "", {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+  return response;
+};

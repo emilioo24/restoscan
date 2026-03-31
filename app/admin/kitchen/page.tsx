@@ -27,10 +27,8 @@ export default () => {
 
   useEffect(() => {
     readOrders();
-
-    setInterval(() => {
-      readOrders();
-    }, 3000);
+    const interval = setInterval(readOrders, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   const readOrders = async () => {

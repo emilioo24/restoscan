@@ -9,7 +9,8 @@ export const PUT = async (req: Request) => {
 
   if (!status_pay) {
     const currentDay = new Date();
-    const completed_at = `${currentDay.getHours()}:${currentDay.getMinutes()}`;
+    const pad = (n: number) => n.toString().padStart(2, "0");
+    const completed_at = `${pad(currentDay.getHours())}:${pad(currentDay.getMinutes())}`;
 
     const { data, error } = await supabase
       .from("Orders")
